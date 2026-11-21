@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server/server.js",
     "dev": "node --env-file=.env server/server.js",
+    "plan": "node --env-file=.env scripts/set-plan.js",
     "test": "node --test \"server/test/*.test.js\""
   },
   "engines": {
