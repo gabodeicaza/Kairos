@@ -35,7 +35,8 @@ test('billingMode solo es test con BILLING_MODE=test', () => {
 });
 
 test('los precios definen plan y días', () => {
-  assert.equal(PRICES.premium_month.mxn, 199);
-  assert.equal(PRICES.premium_year.plan, 'premium');
-  assert.equal(PRICES.socio_month.plan, 'socio');
+  assert.equal(PRICES.premium_month.mxn, 80);
+  assert.equal(PRICES.premium_year, undefined);
+  assert.equal(PRICES.socio_year.plan, 'socio');
+  assert.equal(PRICES.socio_year.mxn, 200000);
 });

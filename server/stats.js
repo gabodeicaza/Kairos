@@ -31,8 +31,13 @@ export function centroDe(estado) {
 const pct = (n, d) => (d ? Math.round((n / d) * 100) : null);
 
 /** docs: [{ data: { profile, done, zone } }] ya filtrados a quienes aceptaron. level: 'estado' | 'municipio'. */
-export function aggregate(docs, level = 'estado') {
-  const min = MIN(), includeDemo = process.env.STATS_INCLUDE_DEMO === '1';
+export const LITORAL = { Pacífico: ['Baja California', 'Baja California Sur', 'Sonora', 'Sinaloa', 'Nayarit', 'Jalisco', 'Colima', 'Michoacán', 'Guerrero', 'Oaxaca', 'Chiapas'],
+  Golfo: ['Tamaulipas', 'Veracruz', 'Tabasco', 'Campeche', 'Yucatán'], Caribe: ['Quintana Roo'] };
+export const litoralDe = (estado) => Object.keys(LITORAL).find((k) => LITORAL[k].some((n) => sameState(estado, n))) || 'Interior';
+
+/** opts (solo para la demostración con usuarios simulados): { min, points } — con `points` también salen puntos aproximados (~1 km) de los grupos visibles. */
+export function aggregate(docs, level = 'estado', opts = {}) {
+  const min = opts.min ?? MIN(), includeDemo = process.env.STATS_INCLUDE_DEMO === '1';
   const groups = new Map();
   let excluded = 0;
   for (const d of docs) {
@@ -42,7 +47,7 @@ export function aggregate(docs, level = 'estado') {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(d.data);
   }
-  const out = [], hidden = { groups: 0, people: 0 };
+  const out = [], points = [], hidden = { groups: 0, people: 0 };
   for (const [name, arr] of [...groups].sort((a, b) => b[1].length - a[1].length)) {
     if (arr.length < min) { hidden.groups++; hidden.people += arr.length; continue; }
     const n = arr.length, kitSize = 8;
@@ -55,12 +60,23 @@ export function aggregate(docs, level = 'estado') {
     const kitAvg = Math.round(arr.reduce((s, x) => s + Object.keys(x.profile.kit || {}).length, 0) / n / kitSize * 100);
     const steps = arr.reduce((s, x) => s + Object.keys(x.done || {}).filter((k) => k.startsWith('zone:')).length, 0);
     const indice = gaps.length ? Math.round(gaps.reduce((t, c) => t + c.pct, 0) / gaps.length) : null;   // 0-100: qué tan desprotegida está la zona (promedio de sus carencias)
+    const seguros = ['inund', 'ciclon', 'calor', 'sismo', 'agua', 'evac'].map((id) => ({ id, interesPct: pct(arr.filter((x) => x.profile.seguros && x.profile.seguros[id]).length, n), contratadoPct: pct(arr.filter((x) => x.profile.seguros && x.profile.seguros[id] === 2).length, n) }));
+    if (opts.points) for (const x of arr) {
+      const r = Object.entries(x.profile.answers || {}).map(([id, a]) => { const q = QUESTIONS.find((c) => c[0] === id); return q ? (a === q[3] ? 1 : 0) : null; }).filter((v) => v !== null);
+      if (x.zone.lat != null && r.length) points.push({ lat: x.zone.lat, lon: x.zone.lon, zona: x.zone.municipio + ', ' + x.zone.estado, litoral: litoralDe(x.zone.estado), indice: Math.round(r.reduce((a, b) => a + b, 0) / r.length * 100) });
+    }
     out.push({
+      litoral: litoralDe(arr[0].zone.estado), seguros,
       zona: name, estado: arr[0].zone.estado, centro: centroDe(arr[0].zone.estado), indice, personas: n,
       hogares: { conNinos: pct(prof((p) => p.children > 0), n), conMayores: pct(prof((p) => p.elderly > 0), n), conMascotas: pct(prof((p) => p.pets > 0), n),
         movilidadReducida: pct(prof((p) => p.mobility), n), plantaBaja: pct(prof((p) => String(p.floor) === '0'), n) },
       botiquinKitPromedioPct: kitAvg, pasosPromedioDelPlan: Math.round((steps / n) * 10) / 10, carencias: gaps,
     });
   }
-  return { nivel: level, minimoPorGrupo: min, personasVisibles: out.reduce((t, g) => t + g.personas, 0), grupos: out, suprimidos: hidden, sinZona: excluded };
+  const litorales = Object.keys(LITORAL).map((k) => {
+    const gs = out.filter((g) => g.litoral === k), personas = gs.reduce((t, g) => t + g.personas, 0), con = gs.filter((g) => g.indice != null);
+    const w = con.reduce((t, g) => t + g.personas, 0);
+    return { litoral: k, personas, zonas: gs.length, indice: w ? Math.round(con.reduce((t, g) => t + g.indice * g.personas, 0) / w) : null };
+  }).filter((l) => l.personas);
+  return { nivel: level, minimoPorGrupo: min, personasVisibles: out.reduce((t, g) => t + g.personas, 0), grupos: out, litorales, puntos: opts.points ? points : undefined, suprimidos: hidden, sinZona: excluded };
 }

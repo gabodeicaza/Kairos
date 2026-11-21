@@ -2,6 +2,7 @@
 import { currentUser, sameSite, jsonBody } from './accounts.js';
 import { PRICES, partnerEligible, billingMode } from './plans.js';
 import { aggregate } from './stats.js';
+import { demoDocs } from './demo.js';
 
 const JSON_H = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
 const send = (res, code, obj) => { res.writeHead(code, { 'X-Content-Type-Options': 'nosniff', ...JSON_H }); res.end(obj === undefined ? '' : JSON.stringify(obj)); };
@@ -21,6 +22,10 @@ export async function handleBilling(req, res, pathname, getStore, searchParams) 
     if (pathname === '/api/partner/stats') {
       if (user.plan !== 'socio') { send(res, 403, { error: 'solo para cuentas de socio con plan vigente' }); return true; }
       const level = searchParams.get('nivel') === 'municipio' ? 'municipio' : 'estado';
+      if (searchParams.get('demo') === '1') {   // 25 usuarios ficticios en las costas, para demostrar el portal; el umbral baja a 2 porque son pocos
+        send(res, 200, { ...aggregate(demoDocs(), level, { min: 2, points: true }), demo: true, generado: new Date().toISOString() });
+        return true;
+      }
       send(res, 200, { ...aggregate(await store.consentedProfiles(), level), generado: new Date().toISOString() });
       return true;
     }

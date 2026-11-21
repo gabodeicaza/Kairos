@@ -1,8 +1,9 @@
 // Planes de Kairos: free, premium y socio. Todo lo que protege valor se decide AQUÍ, en el servidor.
-//  - free: anuncios y avisos/noticias solo a 20 km.   - premium: $199/mes o $1,000/año.   - socio: empresas, $1,000/mes; ven estadísticas agregadas.
+//  - free: anuncios y avisos/noticias solo a 20 km.   - premium: $80/mes (suscripción bruta; la tienda descuenta su 15 %).   - socio: empresas, licencia de $200,000/año; ven estadísticas agregadas.
+// Precios según el modelo financiero («Kairos viabilidad financiera con 80.xlsx»).
 // El pago real aún no está conectado a un procesador: BILLING_MODE=test activa un cobro SIMULADO (para demostraciones); sin él no se puede subir de plan.
 
-export const PRICES = { premium_month: { plan: 'premium', mxn: 199, days: 31 }, premium_year: { plan: 'premium', mxn: 1000, days: 366 }, socio_month: { plan: 'socio', mxn: 1000, days: 31 } };
+export const PRICES = { premium_month: { plan: 'premium', mxn: 80, days: 31 }, socio_year: { plan: 'socio', mxn: 200000, days: 366 } };
 export const FREE_RADIUS_KM = 20;
 
 const list = (v) => String(v || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);

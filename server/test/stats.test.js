@@ -59,3 +59,16 @@ test('un estado desconocido no rompe: sin centro en el mapa', () => {
   assert.equal(r.grupos[0].centro, null);
   assert.equal(r.grupos[0].indice, null);
 });
+
+test('la demostración: 25 usuarios simulados en las costas, todos visibles con umbral 2, con puntos y litorales', async () => {
+  const { demoDocs } = await import('../demo.js');
+  const docs = demoDocs();
+  assert.equal(docs.length, 25);
+  const r = aggregate(docs, 'estado', { min: 2, points: true });
+  assert.equal(r.personasVisibles, 25);
+  assert.equal(r.puntos.length, 25);
+  assert.deepEqual(r.litorales.map((l) => l.litoral).sort(), ['Caribe', 'Golfo', 'Pacífico']);
+  assert.ok(r.grupos.every((g) => g.centro && g.indice != null && g.seguros.length === 6));
+  assert.equal(aggregate(docs).grupos.length, 0, 'con el umbral normal (10) nada de la demostración se publica');
+  assert.equal(aggregate(docs, 'estado', { min: 2 }).puntos, undefined, 'sin points no salen coordenadas');
+});

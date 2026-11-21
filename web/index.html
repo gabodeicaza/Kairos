@@ -159,6 +159,36 @@ nav button.on{color:var(--accent)}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:0;border-radius:50px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--text);cursor:pointer}
 .chips button.on{background:var(--text);color:#fff}
+
+/* Acceso: misma estética de la presentación ejecutiva (azul marino, tipografía con serifa, logo K en círculo) */
+.gt{margin:-20px -20px 0;--kb:#0B3C91;--kb2:#1E63D0;--kl:#CFE3FA;font-family:'Playfair Display',Georgia,'Times New Roman',serif}
+.gt .hero{position:relative;height:250px;overflow:hidden;background:radial-gradient(circle at 24% 30%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 14%),conic-gradient(from 20deg at 24% 30%,#6F97CC,#EEF4FB,#5584C0,#F4F8FD,#7BA2D3,#E3ECF7,#6F97CC)}
+.gt .band{position:absolute;left:0;right:0;bottom:34px;background:var(--kb);padding:18px 130px 16px 20px;color:#fff}
+.gt .band b{display:block;font-size:44px;font-weight:400;letter-spacing:1px;line-height:1}
+.gt .band span{display:block;font-size:13px;margin-top:8px;opacity:.92}
+.gt .logo{position:absolute;right:-6px;top:30px;width:170px;height:170px;filter:drop-shadow(0 6px 14px rgba(11,60,145,.35))}
+.gt .sec{padding:0 20px}
+.gt h2{font-weight:400;font-size:26px;line-height:1.15;margin:22px 0 8px;color:var(--kb)}
+.gt .lead{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px;color:#43506B;margin:0 0 14px}
+.gt .formcard{background:#fff;border-radius:26px;padding:20px;box-shadow:0 10px 30px rgba(11,60,145,.12);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.gt .formcard b.t{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:22px;color:var(--kb)}
+.btn.kb{background:var(--kb)}.btn.ghost.kb{background:transparent;color:var(--kb)}
+.gt .otis{background:var(--kb);color:#fff;margin:26px 0 0;padding:26px 20px 24px}
+.gt .otis h2{color:#fff;margin:0 0 4px}
+.gt .otis .sub{font-family:system-ui,sans-serif;font-size:13.5px;opacity:.9;margin-bottom:16px}
+.gt .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gt .tiles div{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 8px;text-align:center}
+.gt .tiles b{display:block;font-size:24px;font-weight:400}.gt .tiles span{font-family:system-ui,sans-serif;font-size:11px;opacity:.9;line-height:1.25;display:block;margin-top:2px}
+.gt .tl{font-family:system-ui,sans-serif;font-size:13px;margin:16px 0 0;padding:0;list-style:none}
+.gt .tl li{padding:5px 0 5px 18px;position:relative;opacity:.95}.gt .tl li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:#7DB4FF}
+.gt .tl li.hot{font-weight:700}.gt .tl li.hot:before{background:#FF5B1F}
+.gt .big{font-size:18px;margin-top:16px;line-height:1.3}
+.gt .plan{display:flex;align-items:stretch;margin:10px 0;font-family:system-ui,sans-serif}
+.gt .plan .n{flex:none;width:92px;background:var(--kl);color:var(--kb);font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;padding:0 22px 0 14px;clip-path:polygon(0 0,78% 0,100% 50%,78% 100%,0 100%);border-radius:14px 0 0 14px}
+.gt .plan ul{flex:1;margin:0;padding:12px 14px 12px 22px;background:#E8EFF9;border-radius:0 14px 14px 0;font-size:13.5px;color:#23314D;line-height:1.4}
+.gt .plan.pay .n{background:var(--kb);color:#fff}
+.gt .foot{font-family:system-ui,sans-serif;text-align:center;margin:18px 16px 30px;font-size:12px;color:var(--muted)}
+.demo{background:#FFF4D6;color:#7A5200;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:13px}
 </style>
 </head>
 <body>
@@ -856,9 +886,9 @@ function settings(){
 }
 
 /* ===== Cuenta (servidor de Kairos + MongoDB). La sesión es una cookie HttpOnly: el JavaScript de la página nunca ve el token. ===== */
-const AUTH={billing:'off',cfg:false,ready:false,cfgErr:false,google:null,ads:null,gpay:null,maps:null,push:null,email:'',user:null,mode:'in',msg:null,busy:false,syncState:null,confirmDelete:false};
+const AUTH={billing:'off',cfg:false,ready:false,cfgErr:false,google:null,ads:null,gpay:null,maps:null,push:null,email:'',user:null,mode:'up',msg:null,busy:false,syncState:null,confirmDelete:false};
 /* Sin sesión no se muestra nada de la app: solo la pantalla de entrada. (Si el servidor no tiene cuentas activadas, la app queda abierta como antes.) */
-/* Planes: free (anuncios, avisos a 20 km), premium ($199/mes o $1,000/año) y socio (empresas, $1,000/mes: estadísticas). El servidor también lo hace cumplir. */
+/* Planes: free (anuncios, avisos a 20 km), premium ($80/mes) y socio (empresas, licencia de $200,000/año: estadísticas). El servidor también lo hace cumplir. */
 const planOf=()=>!AUTH.cfg?'premium':(AUTH.user&&AUTH.user.plan)||'free';   // sin cuentas en el servidor, todo abierto
 const isPremium=()=>planOf()==='premium', isFree=()=>planOf()==='free', isSocio=()=>planOf()==='socio';
 const FREE_KM=20;
@@ -1089,27 +1119,26 @@ function pushCard(){
       ?`<button class="btn" ${PUSH.busy?'disabled':''} onclick="testPush()">Enviarme una prueba</button><button class="btn ghost" onclick="disablePush()">Desactivar</button>`
       :`<button class="btn" ${PUSH.busy||denied?'disabled':''} onclick="enablePush()">${PUSH.busy?'Espera…':'Activar avisos'}</button>`}</div></div>`;
 }
-const PRICE_UI={premium_month:199,premium_year:1000,socio_month:1000};
+const PRICE_UI={premium_month:80,socio_year:200000};
 const BILL={msg:null,busy:false};
 const untilTxt=()=>{ const d=AUTH.user&&AUTH.user.planUntil; return d?new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}):''; };
 function upgradeButtons(){
   const off=AUTH.billing!=='test', m=BILL.msg?`<div class="note ${BILL.msg.bad?'bad':''}">${esc(BILL.msg.t)}</div>`:'';
-  return m+`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" ${BILL.busy?'disabled':''} onclick="buy('premium_month')">Premium · $199 al mes</button>
-    <button class="btn" style="background:#16181D" ${BILL.busy?'disabled':''} onclick="buy('premium_year')">$1,000 al año</button></div>
-    <div class="muted small" style="margin-top:6px">El plan anual equivale a ~$83 al mes (ahorras $1,388).${off?' Los pagos reales aún no están conectados.':' Modo de prueba: no se cobra nada.'}</div>`;
+  return m+`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" ${BILL.busy?'disabled':''} onclick="buy('premium_month')">Premium · $80 al mes</button></div>
+    <div class="muted small" style="margin-top:6px">Se cobra cada mes y puedes cancelar cuando quieras.${off?' Los pagos reales aún no están conectados.':' Modo de prueba: no se cobra nada.'}</div>`;
 }
 function lockCard(what){
   return `<div class="card prot"><div style="font-size:30px">🔒</div><b style="font-size:18px">${esc(what)} es parte de Premium</b>
-    <div class="muted small" style="margin:6px 0 12px">Premium incluye tu plan de acción personalizado, el mapa, el pronóstico, los microseguros, avisos y noticias sin el límite de 20 km, y sin anuncios.</div>${upgradeButtons()}</div>`;
+    <div class="muted small" style="margin:6px 0 12px">Premium incluye tu plan de acción personalizado, el mapa, el pronóstico, avisos y noticias sin el límite de 20 km, y sin anuncios. Los microseguros ya los tienes gratis.</div>${upgradeButtons()}</div>`;
 }
 function planCard(){
   const p=planOf(), label={free:'Gratis',premium:'Premium',socio:'Socio'}[p];
   const m=BILL.msg?`<div class="note ${BILL.msg.bad?'bad':''}">${esc(BILL.msg.t)}</div>`:'';
   let h=`<div class="card"><div class="row"><b style="flex:1;font-size:18px">Tu plan</b>${pill(label,p==='free'?'#8A90A0':'#22B07D',true)}</div>`;
   if(p==='free'){
-    h+=`<div class="muted small" style="margin:6px 0 12px">Gratis: anuncios y avisos o noticias a 20 km. Premium desbloquea el plan de acción, el mapa, el pronóstico y los microseguros, sin anuncios.</div>`+upgradeButtons();
+    h+=`<div class="muted small" style="margin:6px 0 12px">Gratis: microseguros, anuncios y avisos o noticias a 20 km. Premium desbloquea el plan de acción, el mapa y el pronóstico, y quita los anuncios.</div>`+upgradeButtons();
     if(AUTH.user&&AUTH.user.partnerOk) h+=`<div style="border-top:1px solid var(--track);margin-top:14px;padding-top:12px"><b>Plan Socio (empresas)</b><div class="muted small" style="margin:4px 0 8px">Tu empresa está autorizada. Accede a estadísticas agregadas y anónimas de lo que reporta la gente por zona.</div>
-      <button class="btn" style="background:#6A55D3" ${BILL.busy?'disabled':''} onclick="buy('socio_month')">Activar Socio · $1,000 al mes</button></div>`;
+      <button class="btn" style="background:#6A55D3" ${BILL.busy?'disabled':''} onclick="buy('socio_year')">Activar Socio · $200,000 al año</button></div>`;
   }else h+=`<div class="muted small" style="margin:6px 0">${p==='socio'?'Plan Socio':'Premium'} vigente hasta ${untilTxt()}.</div>${m}<button class="btn ghost" style="padding-left:0" onclick="cancelPlan()">Cancelar plan</button>`;
   return h+`</div>`;
 }
@@ -1168,12 +1197,13 @@ function setConsent(v){ state.profile.consentStats=!!v; save('profile',state.pro
 function finishOnboarding(){ state.profile.onboarded=true; save('profile',state.profile); queueSync(); cloudPush(); render(); }
 
 /* Cuentas de socio: estadísticas agregadas (el servidor suprime los grupos con menos de 10 personas) */
-state.stats={data:null,loading:false,error:null,level:'estado'};
+state.stats={data:null,loading:false,error:null,level:'estado',demo:true};   // demo: 25 personas simuladas en las costas
+function setDemo(v){ state.stats.demo=!!v; state.stats.data=null; loadStats(); }
 async function loadStats(level){
   if(level) state.stats.level=level;
   state.stats.loading=true; state.stats.error=null; render();
   try{
-    const r=await api('GET','/api/partner/stats?nivel='+state.stats.level);
+    const r=await api('GET','/api/partner/stats?nivel='+state.stats.level+(state.stats.demo?'&demo=1':''));
     if(!r.ok) throw new Error(r.j.error||'HTTP '+r.status);
     state.stats.data=r.j;
   }catch(e){ state.stats.error=e.message||'No se pudieron cargar las estadísticas.'; }
@@ -1183,7 +1213,8 @@ const barRow=(label,v,color)=>`<div style="margin:6px 0"><div class="row small" 
 function statsView(){
   const st=state.stats, d=st.data;
   let h=`<h1>Estadísticas</h1><div class="muted" style="margin-bottom:12px">Lo que reportan las personas en cada zona, de forma agregada y anónima.</div>
-    <div class="rad"><button class="${st.level==='estado'?'on':''}" onclick="loadStats('estado')">Por estado</button><button class="${st.level==='municipio'?'on':''}" onclick="loadStats('municipio')">Por municipio</button><button onclick="loadStats()">Actualizar</button></div>`;
+    <div class="rad"><button class="${st.level==='estado'?'on':''}" onclick="loadStats('estado')">Por estado</button><button class="${st.level==='municipio'?'on':''}" onclick="loadStats('municipio')">Por municipio</button><button onclick="loadStats()">Actualizar</button><button onclick="setDemo(${!st.demo})">${st.demo?'Ver datos reales':'Ver demostración'}</button></div>
+    ${st.demo?`<div class="demo"><b>DEMOSTRACIÓN</b> · 25 personas <b>simuladas</b> en las costas de México (Pacífico, Golfo y Caribe). No son datos reales: muestran cómo se verían el mapa de calor y las estadísticas cuando haya usuarios.</div>`:''}`;
   if(st.error) return h+`<div class="note bad">${esc(st.error)}</div>`;
   if(!d) return h+`<div class="card muted">${st.loading?'Cargando…':'Sin datos.'}</div>`;
   h+=`<div class="muted small" style="margin-bottom:12px">Solo se muestran grupos de al menos ${d.minimoPorGrupo} personas que aceptaron participar. ${d.suprimidos.groups?`${d.suprimidos.groups} grupo(s) pequeño(s) ocultos por privacidad.`:''}</div>`;
@@ -1197,27 +1228,59 @@ function statsView(){
       <div style="flex:1;min-width:120px"><div class="muted small">Más desprotegida</div><b style="font-size:16px">${top?esc(top.zona)+' ('+top.indice+')':'–'}</b></div></div>
     ${topCarr?`<div class="small muted" style="margin-top:10px">Carencia que más se repite entre zonas: <b>${esc(topCarr[0])}</b></div>`:''}
     <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="exportStatsCsv()">Descargar datos (CSV)</button></div></div>
-    <div class="muted" style="margin:14px 4px 8px"><b>Mapa de calor</b> · índice de carencia (0 = bien preparados, 100 = muy desprotegidos)</div>${heatView()}
+    ${litoralCards(d)}<div class="muted" style="margin:14px 4px 8px"><b>Mapa de calor</b> · índice de carencia (0 = bien preparados, 100 = muy desprotegidos)</div>${heatView()}${segurosStats(d)}
     <div class="muted" style="margin:14px 4px 8px"><b>Detalle por zona</b></div>`;
   return h+d.grupos.map(g=>`<div class="card"><div class="row"><b style="flex:1;font-size:18px">${esc(g.zona)}</b>${pill(g.personas+' personas','#6A55D3')}</div>
     <div class="muted small" style="margin:10px 0 2px">Hogares</div>${barRow('Con niñas y niños',g.hogares.conNinos)}${barRow('Con personas mayores',g.hogares.conMayores)}${barRow('Con mascotas',g.hogares.conMascotas)}${barRow('Con movilidad reducida',g.hogares.movilidadReducida)}${barRow('En planta baja',g.hogares.plantaBaja)}
     <div class="muted small" style="margin:12px 0 2px">Preparación</div>${barRow('Kit de emergencia completo (promedio)',g.botiquinKitPromedioPct,'#22B07D')}
     <div class="small muted">Pasos del plan completados por persona: <b>${g.pasosPromedioDelPlan}</b></div>
+    ${topSeguro(g)}
     ${g.carencias.length?`<div class="muted small" style="margin:12px 0 2px">Carencias más reportadas (de quienes respondieron)</div>`+g.carencias.slice(0,6).map(c=>barRow(c.hazard+' · '+c.label+' ('+c.answered+')',c.pct,'#E8261C')).join(''):''}</div>`).join('')
     +`<div class="muted small" style="margin:4px 4px 16px">Generado ${new Date(d.generado).toLocaleString('es-MX')}. Las cifras reflejan a quienes usan Kairos, no a toda la población.</div>`;
 }
 /* Mapa de calor para socios: un círculo por estado, de verde a rojo según el índice de carencia. Con la clave de Google Maps se dibuja sobre el mapa; sin ella, como cuadrícula ordenada. */
 const heatColor=i=>`hsl(${Math.round(130-130*Math.max(0,Math.min(100,i))/100)} 75% 46%)`;
 const HEATMAP={el:null,map:null,shapes:[],info:null};
-function heatPoints(){ const d=state.stats.data; return d&&state.stats.level==='estado'?d.grupos.filter(g=>g.centro&&g.indice!=null):[]; }
+/* Marcas del mapa: en la demostración, un punto aproximado (~1 km) por persona simulada; con datos reales, solo el centro de cada estado (nunca coordenadas de personas). */
+function heatMarks(){
+  const d=state.stats.data; if(!d) return [];
+  if(d.puntos) return d.puntos.map(p=>({lat:p.lat,lon:p.lon,indice:p.indice,w:1,label:p.zona+' · índice '+p.indice}));
+  return state.stats.level==='estado'?d.grupos.filter(g=>g.centro&&g.indice!=null).map(g=>({lat:g.centro.lat,lon:g.centro.lon,indice:g.indice,w:g.personas,label:g.zona+' · índice '+g.indice+' · '+g.personas+' personas'})):[];
+}
+const MX_OUTLINE=[[-117.1,32.5],[-114.7,32.7],[-111,31.3],[-108.2,31.8],[-106.5,31.8],[-104.5,29.6],[-103.1,29],[-101.4,29.8],[-100.3,28.3],[-99.1,26.4],[-97.2,25.9],[-97.7,24],[-97.8,22.3],[-97.4,20.9],[-96.4,19.5],[-95.9,18.7],[-94.6,18.2],[-93.5,18.4],[-92,18.6],[-91.3,18.7],[-90.7,19.9],[-90.4,20.9],[-89,21.3],[-87.2,21.5],[-86.8,21.2],[-87.4,20],[-87.5,18.7],[-88.3,18],[-89.2,17.8],[-90.9,17.8],[-91.4,17.3],[-90.9,16.2],[-92.2,15.2],[-92.2,14.5],[-93.9,15.9],[-95.1,16.2],[-96.5,15.7],[-98.5,16.3],[-100.8,17.2],[-102.2,18],[-103.5,18.8],[-105,19.9],[-105.6,21],[-105.5,22.2],[-106.6,23.2],[-108,25],[-109.4,26.5],[-110.6,27.9],[-112.3,29.2],[-113.1,31.2],[-114.8,31.8],[-114.6,30],[-113.2,28.6],[-112.2,26.8],[-111.2,25.5],[-110.3,24.2],[-109.5,23.1],[-110,22.8],[-112,24.6],[-112.2,26],[-114.1,27.7],[-115,29.5],[-116.3,30.9]];
+/* Sin clave de Google Maps, el mapa de calor se dibuja aquí: contorno de México y manchas difuminadas de verde a rojo. */
+function heatSvg(marks){
+  const X=lo=>((lo+118.5)*10).toFixed(1), Y=la=>((32.8-la)*10).toFixed(1), mw=Math.max(1,...marks.map(m=>m.w));
+  const poly=MX_OUTLINE.map(([lo,la])=>X(lo)+','+Y(la)).join(' ');
+  return `<svg viewBox="0 0 330 200" role="img" aria-label="Mapa de calor de México" style="width:100%;display:block;background:#DCE9F8;border-radius:24px;margin-bottom:12px">
+    <defs><filter id="hb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter></defs>
+    <polygon points="${poly}" fill="#F7F9FC" stroke="#9FB3CF" stroke-width="1" stroke-linejoin="round"/>
+    <g filter="url(#hb)">${marks.map(m=>`<circle cx="${X(m.lon)}" cy="${Y(m.lat)}" r="${(8+7*Math.sqrt(m.w/mw)).toFixed(1)}" fill="${heatColor(m.indice)}" fill-opacity=".62"/>`).join('')}</g>
+    ${marks.map(m=>`<circle cx="${X(m.lon)}" cy="${Y(m.lat)}" r="2.2" fill="${heatColor(m.indice)}" stroke="#fff" stroke-width=".8"><title>${esc(m.label)}</title></circle>`).join('')}
+    <text x="12" y="190" font-size="8" fill="#5B6B85">Océano Pacífico</text><text x="268" y="62" font-size="8" fill="#5B6B85">Golfo de México</text><text x="262" y="132" font-size="8" fill="#5B6B85">Caribe</text></svg>`;
+}
 function heatView(){
-  const d=state.stats.data, gs=d.grupos.filter(g=>g.indice!=null).sort((a,b)=>b.indice-a.indice);
+  const d=state.stats.data, gs=d.grupos.filter(g=>g.indice!=null).sort((a,b)=>b.indice-a.indice), marks=heatMarks();
   const legend=`<div class="legend"><span><i style="background:${heatColor(0)}"></i>Bajo</span><span><i style="background:${heatColor(50)}"></i>Medio</span><span><i style="background:${heatColor(100)}"></i>Alto</span></div>`;
   if(!gs.length) return `<div class="card muted">Todavía no hay respuestas suficientes para calcular el índice.</div>`;
-  const tiles=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:10px">${gs.map(g=>`<div style="background:${heatColor(g.indice)};color:#fff;border-radius:14px;padding:10px"><div class="small" style="opacity:.9">${esc(g.zona)}</div><b style="font-size:22px">${g.indice}</b><div class="small" style="opacity:.9">${g.personas} personas</div></div>`).join('')}</div>`;
-  if(state.stats.level!=='estado') return `<div class="note">El mapa se dibuja por estado. Cambia a «Por estado» para verlo.</div>`+tiles+legend;
-  if(!AUTH.maps) return tiles+legend+`<div class="muted small">El mapa sobre Google Maps se activa cuando el servidor tiene GOOGLE_MAPS_KEY; mientras tanto se muestra como cuadrícula.</div>`;
-  return `<div id="heatslot" class="mapslot"></div>${legend}`;
+  const tiles=`<div class="muted small" style="margin:4px 4px 6px">Índice por estado</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:10px">${gs.map(g=>`<div style="background:${heatColor(g.indice)};color:#fff;border-radius:14px;padding:10px"><div class="small" style="opacity:.9">${esc(g.zona)}</div><b style="font-size:22px">${g.indice}</b><div class="small" style="opacity:.9">${g.personas} personas</div></div>`).join('')}</div>`;
+  if(!marks.length) return (state.stats.level!=='estado'?`<div class="note">El mapa se dibuja por estado. Cambia a «Por estado» para verlo.</div>`:'')+tiles+legend;
+  return (AUTH.maps?`<div id="heatslot" class="mapslot"></div>`:heatSvg(marks))+legend+tiles;
+}
+function litoralCards(d){
+  if(!d.litorales||!d.litorales.length) return '';
+  return `<div class="muted" style="margin:14px 4px 8px"><b>Por litoral</b> · índice de carencia</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px">`
+    +d.litorales.map(l=>`<div style="background:${l.indice==null?'#8A90A0':heatColor(l.indice)};color:#fff;border-radius:18px;padding:12px"><div class="small" style="opacity:.9">${esc(l.litoral)}</div><b style="font-size:26px">${l.indice==null?'–':l.indice}</b><div class="small" style="opacity:.9">${l.personas} personas · ${l.zonas} estado${l.zonas===1?'':'s'}</div></div>`).join('')+`</div>`;
+}
+function segurosStats(d){
+  const tot=d.personasVisibles||1;
+  const rows=SEGUROS.map(sg=>{ let i=0,c=0; for(const g of d.grupos){ const x=(g.seguros||[]).find(y=>y.id===sg.id); if(x){ i+=(x.interesPct||0)*g.personas; c+=(x.contratadoPct||0)*g.personas; } } return {sg,i:Math.round(i/tot),c:Math.round(c/tot)}; }).sort((a,b)=>b.i-a.i);
+  return `<div class="card" style="margin-top:14px"><b>🛟 Interés en microseguros</b><div class="muted small" style="margin:2px 0 6px">% de las personas que marcó «me interesa» o que contrató (en modo de prueba).</div>`
+    +rows.map(r=>barRow(r.sg.icon+' '+r.sg.name+' · '+r.c+' % contratado',r.i,'#6A55D3')).join('')+`</div>`;
+}
+function topSeguro(g){
+  const t=(g.seguros||[]).filter(x=>x.interesPct).sort((a,b)=>b.interesPct-a.interesPct)[0], sg=t&&SEGUROS.find(x=>x.id===t.id);
+  return sg?`<div class="small" style="margin-top:8px">Microseguro con más interés: <b>${sg.icon} ${esc(sg.name)}</b> (${t.interesPct} %)</div>`:'';
 }
 async function mountHeat(){
   const slot=document.getElementById('heatslot'); if(!slot||!AUTH.maps) return;
@@ -1230,11 +1293,11 @@ async function mountHeat(){
   }
   again.appendChild(HEATMAP.el);
   HEATMAP.shapes.forEach(s=>s.setMap(null)); HEATMAP.shapes=[];
-  const pts=heatPoints(), max=Math.max(1,...pts.map(g=>g.personas));
-  for(const g of pts){
-    const c=new google.maps.Circle({map:HEATMAP.map,center:{lat:g.centro.lat,lng:g.centro.lon},radius:70000+90000*Math.sqrt(g.personas/max),
-      fillColor:heatColor(g.indice),fillOpacity:.55,strokeColor:heatColor(g.indice),strokeOpacity:.9,strokeWeight:1});
-    c.addListener('click',()=>{ HEATMAP.info.setContent(`<b>${esc(g.zona)}</b><br>Índice de carencia: ${g.indice}<br>${g.personas} personas`); HEATMAP.info.setPosition(c.getCenter()); HEATMAP.info.open(HEATMAP.map); });
+  const pts=heatMarks(), max=Math.max(1,...pts.map(m=>m.w)), demo=!!(state.stats.data&&state.stats.data.puntos);
+  for(const m of pts){
+    const c=new google.maps.Circle({map:HEATMAP.map,center:{lat:m.lat,lng:m.lon},radius:demo?55000:70000+90000*Math.sqrt(m.w/max),
+      fillColor:heatColor(m.indice),fillOpacity:demo?.4:.55,strokeColor:heatColor(m.indice),strokeOpacity:.9,strokeWeight:1});
+    c.addListener('click',()=>{ HEATMAP.info.setContent(esc(m.label)); HEATMAP.info.setPosition(c.getCenter()); HEATMAP.info.open(HEATMAP.map); });
     HEATMAP.shapes.push(c);
   }
 }
@@ -1255,11 +1318,29 @@ function currentView(){
   if(state.tab==='stats'||state.tab==='account') state.tab='home';
   return needsOnboarding()?'onboarding':state.tab;
 }
+const KLOGO=`<svg class="logo" viewBox="0 0 120 120" aria-label="Kairos"><defs><linearGradient id="kg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B9BFF"/><stop offset="1" stop-color="#0A3D91"/></linearGradient><linearGradient id="kg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0A3D91"/><stop offset="1" stop-color="#2E8BFF"/></linearGradient></defs>
+<circle cx="60" cy="60" r="57" fill="#fff" stroke="#0B3C91" stroke-width="5"/><circle cx="60" cy="60" r="49" fill="none" stroke="#E3EDFB" stroke-width="2"/>
+<path d="M30 26h17v68H30z" fill="url(#kg1)"/><path d="M47 64 78 28h22L62 72z" fill="url(#kg1)"/><path d="M54 74c14-8 28 4 46 20H76C68 85 62 80 54 82z" fill="url(#kg2)"/>
+<path d="M88 20a46 46 0 0 1 18 38" fill="none" stroke="url(#kg1)" stroke-width="5" stroke-linecap="round"/></svg>`;
 function gate(){
-  const head=`<div style="text-align:center;padding:44px 0 20px"><div style="font-size:48px">🛟</div><h1 style="margin:8px 0 4px">Kairos</h1><div class="muted">Prepárate antes de que llegue el riesgo</div></div>`;
-  if(!AUTH.ready) return head+`<div class="card muted" style="text-align:center">Cargando…</div>`;
-  if(AUTH.cfgErr) return head+`<div class="card"><div class="note bad">No se pudo conectar con el servidor.</div><button class="btn" onclick="AUTH.ready=false;AUTH.cfgErr=false;render();loadAuthCfg()">Reintentar</button></div>`;
-  return head+authForm()+`<div class="muted small" style="text-align:center;margin:4px 12px">Inicia sesión para ver las alertas, noticias, el plan y los microseguros de tu zona con tus datos. Tu perfil solo lo ves tú.</div>`;
+  const hero=`<div class="hero"><div class="band"><b>KAIROS</b><span>Prepárate antes de que llegue el riesgo</span></div>${KLOGO}</div>`;
+  let form;
+  if(!AUTH.ready) form=`<div class="formcard muted" style="text-align:center">Cargando…</div>`;
+  else if(AUTH.cfgErr) form=`<div class="formcard"><div class="note bad">No se pudo conectar con el servidor.</div><button class="btn kb" onclick="AUTH.ready=false;AUTH.cfgErr=false;render();loadAuthCfg()">Reintentar</button></div>`;
+  else form=authForm(true);
+  return `<div class="gt">${hero}<div class="sec">
+    <h2>Que la próxima alerta sí se convierta en acción</h2>
+    <p class="lead">Súmate a Kairos: recibe alertas de tu zona, información útil y acceso a microseguros que cuestan menos cuando te preparas. <b>Inscribirte es gratis.</b></p>
+    ${form}</div>
+    <div class="otis"><h2>Huracán Otis</h2><div class="sub">De tormenta a huracán categoría 4 en pocas horas</div>
+      <div class="tiles"><div><b>9 h</b><span>desaprovechadas</span></div><div><b>15 %</b><span>tenía un seguro</span></div><div><b>273,844</b><span>viviendas y locales afectados</span></div></div>
+      <ul class="tl"><li>15:00 · EUA enciende alertas</li><li>20:25 · México alerta a la población</li><li class="hot">0:25 · Otis toca tierra</li></ul>
+      <div class="big">Una alerta no se traduce en acción. Kairos sí: te dice qué hacer, cuándo y dónde.</div></div>
+    <div class="sec"><h2>Nuestra solución</h2>
+      <div class="plan"><div class="n">Gratis</div><ul><li>Aplicación base con alertas e información valiosa de tu zona (a 20 km)</li><li>Noticias oficiales</li><li><b>Microseguros</b> con prima que baja según cómo previenes</li></ul></div>
+      <div class="plan pay"><div class="n">Paga</div><ul><li>Plan de acción personalizado, mapa y pronóstico</li><li>Información local, precisa y en tiempo real, sin límite de 20 km</li><li>Sin anuncios · $80 al mes</li></ul></div>
+      <button class="btn kb" style="width:100%;margin-top:14px;font-family:system-ui,sans-serif" onclick="scrollTo({top:0,behavior:'smooth'});setAuthMode('up')">Crear mi cuenta gratis</button></div>
+    <div class="foot">Tu perfil solo lo ves tú. Las cifras para empresas son agregadas y anónimas, y solo si tú aceptas participar.</div></div>`;
 }
 
 async function signOut(){
@@ -1343,13 +1424,13 @@ const ZONE_EXTRA=[
 ];
 /* ===== Microseguros: la prima baja con lo que el usuario demuestra que ya hace para prevenir ===== */
 const SEGUROS=[
- {id:'inund',hz:'FLOOD',icon:'🌊',name:'Hogar Seco',base:59,cover:'Hasta $15,000 por enseres básicos (colchón, estufa, refrigerador, ropa) dañados por una inundación.',trigger:'Inundación en tu colonia confirmada por Protección Civil.',
+ {id:'inund',hz:'FLOOD',icon:'🌊',name:'Hogar Seco',base:120,cover:'Hasta $15,000 por enseres básicos (colchón, estufa, refrigerador, ropa) dañados por una inundación.',trigger:'Inundación en tu colonia confirmada por Protección Civil.',
   checks:[{q:'f-route',t:'Conoces tu ruta a zona alta'},{q:'f-docs',t:'Documentos protegidos del agua'},{q:'f-power',t:'Sabes cortar luz y gas'},{kit:'docs',t:'Copias de documentos en bolsa impermeable'}]},
- {id:'ciclon',hz:'HURRICANE',icon:'🌀',name:'Viento y Ciclón',base:79,cover:'Hasta $25,000 por daños a techo, ventanas y puertas de una vivienda por vientos de ciclón.',trigger:'Ciclón con vientos ≥ 90 km/h declarado en tu municipio.',
+ {id:'ciclon',hz:'HURRICANE',icon:'🌀',name:'Viento y Ciclón',base:120,cover:'Hasta $25,000 por daños a techo, ventanas y puertas de una vivienda por vientos de ciclón.',trigger:'Ciclón con vientos ≥ 90 km/h declarado en tu municipio.',
   checks:[{q:'h-windows',t:'Ventanas con protección'},{q:'h-shelter',t:'Conoces tu refugio temporal'},{q:'h-roof',t:'Techo resistente (no de lámina ligera)'},{q:'h-radio',t:'Radio para recibir avisos'},{kit:'flashlight',t:'Linterna con pilas'}]},
  {id:'calor',hz:'EXTREME_HEAT',icon:'🌡️',name:'Calor Extremo (paramétrico)',base:39,cover:'Pago directo de $1,500, sin trámite de daños, si hay 3 días seguidos con sensación térmica ≥ 40 °C en tu zona.',trigger:'Lo activa el pronóstico/medición, no una inspección.',
   checks:[{q:'e-cool',t:'Ventilador, clima o lugar fresco planeado'},{kit:'water',t:'Agua para 3 días'},{p:'contacts',t:'Un contacto de emergencia registrado'}]},
- {id:'sismo',hz:'SEISMIC',icon:'🏚️',name:'Sismo Hogar (paramétrico)',base:69,cover:'Pago directo de $5,000 para reparaciones menores y reposición de lo esencial tras un sismo fuerte cerca de ti.',trigger:'Sismo de magnitud ≥ 6.0 con epicentro a menos de 100 km (según el USGS).',
+ {id:'sismo',hz:'SEISMIC',icon:'🏚️',name:'Sismo Hogar (paramétrico)',base:120,cover:'Pago directo de $5,000 para reparaciones menores y reposición de lo esencial tras un sismo fuerte cerca de ti.',trigger:'Sismo de magnitud ≥ 6.0 con epicentro a menos de 100 km (según el USGS).',
   checks:[{q:'s-secure',t:'Muebles y boiler fijos'},{q:'s-zones',t:'Zonas seguras y ruta de salida'},{q:'s-gas',t:'Sabes cerrar gas y luz'},{q:'s-cracks',t:'Vivienda sin grietas visibles'},{kit:'flashlight',t:'Linterna con pilas'}]},
  {id:'agua',hz:'WATER_SCARCITY',icon:'💧',name:'Agua Segura',base:29,cover:'Hasta $800 al mes para pipas o agua embotellada cuando tu colonia sufre desabasto prolongado.',trigger:'Desabasto de más de 5 días reportado por el organismo de agua.',
   checks:[{q:'w-tank',t:'Tinaco, cisterna o recipientes'},{q:'w-reserve',t:'Reserva para 3 días'},{kit:'water',t:'Agua de emergencia en tu kit'}]},
@@ -1418,15 +1499,17 @@ function accountCard(){
       :`<button class="btn ghost" style="padding-left:0;color:#D93025" onclick="deleteAccount()">Eliminar mi cuenta y mis datos</button>`}</div></div>`;
   return authForm();
 }
-function authForm(){
-  const m=AUTH.msg?`<div class="note ${AUTH.msg.bad?'bad':''}">${esc(AUTH.msg.t)}</div>`:'', up=AUTH.mode==='up';
-  return `<div class="card"><b>${up?'Crea tu cuenta':'Inicia sesión'}</b>
-    <p class="muted small">Guarda tu perfil y tu avance para tenerlos en cualquier dispositivo. Es opcional: Kairos funciona igual sin cuenta.</p>${m}
+function authForm(gt){
+  const m=AUTH.msg?`<div class="note ${AUTH.msg.bad?'bad':''}">${esc(AUTH.msg.t)}</div>`:'', up=AUTH.mode==='up', k=gt?' kb':'';
+  const body=`${m}
     <div class="fld"><label>Correo</label><input id="aem" type="email" autocomplete="email" placeholder="tu@correo.com" value="${esc(AUTH.email||'')}"></div>
     <div class="fld"><label>Contraseña (mínimo 8 caracteres)</label><input id="apw" type="password" autocomplete="${up?'new-password':'current-password'}" onkeydown="if(event.key==='Enter')submitAuth()"></div>
-    <div class="row" style="gap:8px;margin-top:10px"><button class="btn" ${AUTH.busy?'disabled':''} onclick="submitAuth()">${AUTH.busy?'Espera…':up?'Crear cuenta':'Entrar'}</button>
-    <button class="btn ghost" onclick="setAuthMode('${up?'in':'up'}')">${up?'Ya tengo cuenta':'Crear cuenta'}</button></div>
-    ${AUTH.google?`<div class="muted small" style="text-align:center;margin:14px 0 8px">o</div><div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div>`:''}</div>`;
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn${k}" ${AUTH.busy?'disabled':''} onclick="submitAuth()">${AUTH.busy?'Espera…':up?(gt?'Crear cuenta gratis':'Crear cuenta'):'Entrar'}</button>
+    <button class="btn ghost${k}" onclick="setAuthMode('${up?'in':'up'}')">${up?'Ya tengo cuenta':(gt?'Quiero inscribirme':'Crear cuenta')}</button></div>
+    ${AUTH.google?`<div class="muted small" style="text-align:center;margin:14px 0 8px">o</div><div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div>`:''}`;
+  if(gt) return `<div class="formcard"><b class="t">${up?'Inscríbete gratis':'Bienvenido de vuelta'}</b><p class="muted small" style="margin:4px 0 6px">${up?'En menos de un minuto: tu perfil y tu avance quedan guardados para usarlos en cualquier dispositivo.':'Entra para ver las alertas, el plan y los microseguros de tu zona.'}</p>${body}</div>`;
+  return `<div class="card"><b>${up?'Crea tu cuenta':'Inicia sesión'}</b>
+    <p class="muted small">Guarda tu perfil y tu avance para tenerlos en cualquier dispositivo. Es opcional: Kairos funciona igual sin cuenta.</p>${body}</div>`;
 }
 /* Qué medidas de prevención aplica el usuario para este seguro: ok = ya lo hace, no = le falta, ? = falta responder */
 function seguroStatus(sg){
@@ -1489,8 +1572,7 @@ function profile(){
   ${accountCard()}
   ${protectionPanel()}
   ${profileZoneQuestions()}
-  ${isPremium()?'':lockCard('Los microseguros')}
-  <div class="card" style="${isPremium()?'':'display:none'}"><div class="row"><b style="flex:1;font-size:18px">🛟 Microseguros</b><button class="btn ghost" onclick="toggleSeguros()">${state.segOpen?'Ocultar':'Ver opciones'}</button></div>
+  <div class="card"><div class="row"><b style="flex:1;font-size:18px">🛟 Microseguros</b><button class="btn ghost" onclick="toggleSeguros()">${state.segOpen?'Ocultar':'Ver opciones'}</button></div>
     ${state.segOpen?segurosSection():`<div class="muted small" style="margin-top:4px">6 opciones de bajo costo cuya prima baja según cómo previenes. Se calculan con lo que respondes en esta pantalla.</div>`}</div>
   <div class="card"><b>Tu hogar</b><div class="muted small" style="margin-bottom:8px">Con esto el plan te pide justo lo que necesitas (por ejemplo, rutas lentas si hay personas mayores).</div>
     <div class="grid2">${num('adults','Personas adultas',20)}${num('children','Niñas y niños',20)}${num('elderly','Personas adultas mayores',20)}${num('pets','Mascotas',30)}</div>
