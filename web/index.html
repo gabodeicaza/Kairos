@@ -162,11 +162,11 @@ nav button.on{color:var(--accent)}
 
 /* Acceso: misma estética de la presentación ejecutiva (azul marino, tipografía con serifa, logo K en círculo) */
 .gt{margin:-20px -20px 0;--kb:#0B3C91;--kb2:#1E63D0;--kl:#CFE3FA;font-family:'Playfair Display',Georgia,'Times New Roman',serif}
-.gt .hero{position:relative;height:250px;overflow:hidden;background:radial-gradient(circle at 24% 30%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 14%),conic-gradient(from 20deg at 24% 30%,#6F97CC,#EEF4FB,#5584C0,#F4F8FD,#7BA2D3,#E3ECF7,#6F97CC)}
-.gt .band{position:absolute;left:0;right:0;bottom:34px;background:var(--kb);padding:18px 130px 16px 20px;color:#fff}
+.gt .hero{position:relative;height:215px;overflow:hidden;background:radial-gradient(circle at 24% 30%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 14%),conic-gradient(from 20deg at 24% 30%,#6F97CC,#EEF4FB,#5584C0,#F4F8FD,#7BA2D3,#E3ECF7,#6F97CC)}
+.gt .band{position:absolute;left:0;right:0;bottom:0;background:var(--kb);padding:16px 150px 16px 20px;color:#fff}
 .gt .band b{display:block;font-size:44px;font-weight:400;letter-spacing:1px;line-height:1}
 .gt .band span{display:block;font-size:13px;margin-top:8px;opacity:.92}
-.gt .logo{position:absolute;right:-6px;top:30px;width:170px;height:170px;filter:drop-shadow(0 6px 14px rgba(11,60,145,.35))}
+.gt .logo{position:absolute;right:12px;top:22px;width:148px;height:148px;filter:drop-shadow(0 6px 14px rgba(11,60,145,.35))}
 .gt .sec{padding:0 20px}
 .gt h2{font-weight:400;font-size:26px;line-height:1.15;margin:22px 0 8px;color:var(--kb)}
 .gt .lead{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px;color:#43506B;margin:0 0 14px}
@@ -178,7 +178,7 @@ nav button.on{color:var(--accent)}
 .gt .otis .sub{font-family:system-ui,sans-serif;font-size:13.5px;opacity:.9;margin-bottom:16px}
 .gt .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gt .tiles div{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 8px;text-align:center}
-.gt .tiles b{display:block;font-size:24px;font-weight:400}.gt .tiles span{font-family:system-ui,sans-serif;font-size:11px;opacity:.9;line-height:1.25;display:block;margin-top:2px}
+.gt .tiles b{display:block;font-size:20px;font-weight:400;white-space:nowrap}.gt .tiles span{font-family:system-ui,sans-serif;font-size:11px;opacity:.9;line-height:1.25;display:block;margin-top:2px}
 .gt .tl{font-family:system-ui,sans-serif;font-size:13px;margin:16px 0 0;padding:0;list-style:none}
 .gt .tl li{padding:5px 0 5px 18px;position:relative;opacity:.95}.gt .tl li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:#7DB4FF}
 .gt .tl li.hot{font-weight:700}.gt .tl li.hot:before{background:#FF5B1F}
@@ -189,6 +189,20 @@ nav button.on{color:var(--accent)}
 .gt .plan.pay .n{background:var(--kb);color:#fff}
 .gt .foot{font-family:system-ui,sans-serif;text-align:center;margin:18px 16px 30px;font-size:12px;color:var(--muted)}
 .demo{background:#FFF4D6;color:#7A5200;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+
+.gt .hook{font-size:19px;line-height:1.3;color:var(--kb);margin:20px 0 12px}
+.gt .ben{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:system-ui,sans-serif}
+.gt .ben div{background:#fff;border-radius:18px;padding:12px 8px;text-align:center;box-shadow:0 4px 14px rgba(11,60,145,.08)}
+.gt .ben i{font-style:normal;font-size:24px;display:block}.gt .ben b{display:block;font-size:13.5px;color:var(--kb);margin-top:2px}.gt .ben span{display:block;font-size:11px;color:#5B6B85;line-height:1.25;margin-top:2px}
+.gt .plan li.star{list-style:none;margin-left:-14px;background:#fff;border-radius:10px;padding:6px 10px;margin-bottom:4px;color:var(--kb)}
+.gt .minor{display:block;text-align:center;font-family:system-ui,sans-serif;font-size:13px;color:var(--kb);margin-top:12px}
+.insight{background:linear-gradient(135deg,#0B3C91,#1E63D0);color:#fff;border-radius:24px;padding:18px 20px;margin-bottom:14px;font-size:15px;line-height:1.4}
+.insight b{font-weight:700}.insight .k{font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+details.zone{background:#fff;border-radius:22px;padding:14px 18px;margin-bottom:10px}
+details.zone summary{cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none}
+details.zone summary::-webkit-details-marker{display:none}
+details.zone summary:after{content:"›";font-size:22px;color:var(--muted);transform:rotate(90deg);transition:transform .15s}
+details.zone[open] summary:after{transform:rotate(-90deg)}
 </style>
 </head>
 <body>
@@ -1209,7 +1223,7 @@ async function loadStats(level){
   }catch(e){ state.stats.error=e.message||'No se pudieron cargar las estadísticas.'; }
   state.stats.loading=false; render();
 }
-const barRow=(label,v,color)=>`<div style="margin:6px 0"><div class="row small" style="justify-content:space-between"><span>${esc(label)}</span><b>${v==null?'–':v+' %'}</b></div><div class="bar" style="margin:3px 0"><i style="width:${v||0}%;background:${color||'var(--accent)'}"></i></div></div>`;
+const barRow=(label,v,color,txt)=>`<div style="margin:6px 0"><div class="row small" style="justify-content:space-between"><span>${esc(label)}</span><b>${txt||(v==null?'–':v+' %')}</b></div><div class="bar" style="margin:3px 0"><i style="width:${v||0}%;background:${color||'var(--accent)'}"></i></div></div>`;
 function statsView(){
   const st=state.stats, d=st.data;
   let h=`<h1>Estadísticas</h1><div class="muted" style="margin-bottom:12px">Lo que reportan las personas en cada zona, de forma agregada y anónima.</div>
@@ -1219,27 +1233,38 @@ function statsView(){
   if(!d) return h+`<div class="card muted">${st.loading?'Cargando…':'Sin datos.'}</div>`;
   h+=`<div class="muted small" style="margin-bottom:12px">Solo se muestran grupos de al menos ${d.minimoPorGrupo} personas que aceptaron participar. ${d.suprimidos.groups?`${d.suprimidos.groups} grupo(s) pequeño(s) ocultos por privacidad.`:''}</div>`;
   if(!d.grupos.length) return h+`<div class="card muted">Todavía no hay grupos con suficientes personas para mostrar cifras sin identificar a nadie.<br><br>Cada zona necesita al menos ${d.minimoPorGrupo} personas que hayan aceptado participar en estadísticas y tengan una zona detectada. Personas con ubicación de ejemplo (demo) solo cuentan si el servidor tiene <b>STATS_INCLUDE_DEMO=1</b>; para pruebas puedes bajar el mínimo con <b>STATS_MIN_GROUP</b>.${d.sinZona?`<br><br>${d.sinZona} perfil(es) excluido(s) por no tener zona real.`:''}</div>`;
-  const top=d.grupos.filter(g=>g.indice!=null).sort((a,b)=>b.indice-a.indice)[0], carr={};
-  for(const g of d.grupos) for(const c of g.carencias.slice(0,3)) carr[c.hazard+' · '+c.label]=(carr[c.hazard+' · '+c.label]||0)+1;
-  const topCarr=Object.entries(carr).sort((a,b)=>b[1]-a[1])[0];
-  h+=`<div class="card"><div class="row" style="gap:10px;flex-wrap:wrap">
-      <div style="flex:1;min-width:90px"><div class="muted small">Personas</div><b style="font-size:24px">${d.personasVisibles}</b></div>
-      <div style="flex:1;min-width:90px"><div class="muted small">Zonas</div><b style="font-size:24px">${d.grupos.length}</b></div>
-      <div style="flex:1;min-width:120px"><div class="muted small">Más desprotegida</div><b style="font-size:16px">${top?esc(top.zona)+' ('+top.indice+')':'–'}</b></div></div>
-    ${topCarr?`<div class="small muted" style="margin-top:10px">Carencia que más se repite entre zonas: <b>${esc(topCarr[0])}</b></div>`:''}
-    <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="exportStatsCsv()">Descargar datos (CSV)</button></div></div>
-    ${litoralCards(d)}<div class="muted" style="margin:14px 4px 8px"><b>Mapa de calor</b> · índice de carencia (0 = bien preparados, 100 = muy desprotegidos)</div>${heatView()}${segurosStats(d)}
-    <div class="muted" style="margin:14px 4px 8px"><b>Detalle por zona</b></div>`;
-  return h+d.grupos.map(g=>`<div class="card"><div class="row"><b style="flex:1;font-size:18px">${esc(g.zona)}</b>${pill(g.personas+' personas','#6A55D3')}</div>
-    <div class="muted small" style="margin:10px 0 2px">Hogares</div>${barRow('Con niñas y niños',g.hogares.conNinos)}${barRow('Con personas mayores',g.hogares.conMayores)}${barRow('Con mascotas',g.hogares.conMascotas)}${barRow('Con movilidad reducida',g.hogares.movilidadReducida)}${barRow('En planta baja',g.hogares.plantaBaja)}
+  const gs=d.grupos.filter(g=>g.indice!=null).sort((a,b)=>b.indice-a.indice), top=gs[0];
+  h+=statsHeadline(d)+`<div class="card"><div class="row" style="gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:70px"><div class="muted small">Personas</div><b style="font-size:24px">${d.personasVisibles}</b></div>
+      <div style="flex:1;min-width:70px"><div class="muted small">Zonas</div><b style="font-size:24px">${d.grupos.length}</b></div>
+      <div style="flex:2;min-width:120px"><div class="muted small">Más desprotegida</div><b style="font-size:16px">${top?esc(top.zona)+' ('+top.indice+')':'–'}</b></div></div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost" style="padding-left:0" onclick="exportStatsCsv()">Descargar datos (CSV)</button></div></div>
+    <div class="muted" style="margin:14px 4px 8px"><b>Mapa de calor</b> · más rojo = más desprotegidos</div>${heatView()}
+    ${litoralCards(d)}${segurosStats(d)}
+    <div class="muted" style="margin:18px 4px 8px"><b>Detalle por zona</b> · de mayor a menor carencia (toca una para abrirla)</div>`;
+  const b2=(label,pct,n,color)=>barRow(label,pct,color,pct!=null&&n<5?Math.round(pct*n/100)+' de '+n:null);   // en grupos de menos de 5 personas un porcentaje engaña: se muestra «k de n»
+  return h+[...d.grupos].sort((a,b)=>(b.indice??-1)-(a.indice??-1)).map((g,i)=>`<details class="zone" ${i===0?'open':''}><summary><b style="flex:1;font-size:17px">${esc(g.zona)}</b>${g.indice!=null?`<span class="pill" style="background:${heatColor(g.indice)};color:#fff">índice ${g.indice}</span>`:''}${pill(g.personas+' personas','#6A55D3')}</summary>
+    <div class="muted small" style="margin:10px 0 2px">Hogares</div>${b2('Con niñas y niños',g.hogares.conNinos,g.personas)}${b2('Con personas mayores',g.hogares.conMayores,g.personas)}${b2('Con mascotas',g.hogares.conMascotas,g.personas)}${b2('Con movilidad reducida',g.hogares.movilidadReducida,g.personas)}${b2('En planta baja',g.hogares.plantaBaja,g.personas)}
     <div class="muted small" style="margin:12px 0 2px">Preparación</div>${barRow('Kit de emergencia completo (promedio)',g.botiquinKitPromedioPct,'#22B07D')}
     <div class="small muted">Pasos del plan completados por persona: <b>${g.pasosPromedioDelPlan}</b></div>
     ${topSeguro(g)}
-    ${g.carencias.length?`<div class="muted small" style="margin:12px 0 2px">Carencias más reportadas (de quienes respondieron)</div>`+g.carencias.slice(0,6).map(c=>barRow(c.hazard+' · '+c.label+' ('+c.answered+')',c.pct,'#E8261C')).join(''):''}</div>`).join('')
+    ${g.carencias.length?`<div class="muted small" style="margin:12px 0 2px">Carencias más reportadas (de quienes respondieron)</div>`+g.carencias.slice(0,6).map(c=>b2(c.hazard+' · '+c.label,c.pct,c.answered,'#E8261C')).join(''):''}</details>`).join('')
     +`<div class="muted small" style="margin:4px 4px 16px">Generado ${new Date(d.generado).toLocaleString('es-MX')}. Las cifras reflejan a quienes usan Kairos, no a toda la población.</div>`;
 }
+/* Titular: la conclusión principal, para que el socio no tenga que deducirla de las barras. */
+function segurosRows(d){
+  const tot=d.personasVisibles||1;
+  return SEGUROS.map(sg=>{ let i=0,c=0; for(const g of d.grupos){ const x=(g.seguros||[]).find(y=>y.id===sg.id); if(x){ i+=(x.interesPct||0)*g.personas; c+=(x.contratadoPct||0)*g.personas; } } return {sg,i:Math.round(i/tot),c:Math.round(c/tot)}; }).sort((a,b)=>b.i-a.i);
+}
+function statsHeadline(d){
+  const ls=(d.litorales||[]).filter(l=>l.indice!=null).sort((a,b)=>b.indice-a.indice)[0], gs=ls?d.grupos.filter(g=>g.litoral===ls.litoral):d.grupos, acc={};
+  for(const g of gs) for(const c of g.carencias){ const k=c.hazard+' · '+c.label, o=acc[k]||(acc[k]={n:0,hit:0}); o.n+=c.answered; o.hit+=c.pct*c.answered/100; }
+  const car=Object.entries(acc).filter(([,v])=>v.n>=3).map(([k,v])=>[k,Math.round(v.hit/v.n*100)]).sort((a,b)=>b[1]-a[1])[0], sg=segurosRows(d)[0];
+  return `<div class="insight"><div class="k">Lo más importante</div>${ls?`<b>${esc(ls.litoral)}</b> es el litoral con más carencias (índice ${ls.indice}). `:''}${car?`Lo más común: <b>${esc(car[0])}</b> (${car[1]} % de quienes respondieron). `:''}${sg&&sg.i?`El microseguro con más interés: <b>${sg.sg.icon} ${esc(sg.sg.name)}</b> (${sg.i} %).`:''}</div>`;
+}
 /* Mapa de calor para socios: un círculo por estado, de verde a rojo según el índice de carencia. Con la clave de Google Maps se dibuja sobre el mapa; sin ella, como cuadrícula ordenada. */
-const heatColor=i=>`hsl(${Math.round(130-130*Math.max(0,Math.min(100,i))/100)} 75% 46%)`;
+/* Escala con contraste: 25 o menos = verde, 75 o más = rojo (los índices reales rara vez llegan a los extremos). */
+const heatColor=i=>`hsl(${Math.round(135-135*Math.max(0,Math.min(1,(i-25)/50)))} 80% 45%)`;
 const HEATMAP={el:null,map:null,shapes:[],info:null};
 /* Marcas del mapa: en la demostración, un punto aproximado (~1 km) por persona simulada; con datos reales, solo el centro de cada estado (nunca coordenadas de personas). */
 function heatMarks(){
@@ -1273,10 +1298,8 @@ function litoralCards(d){
     +d.litorales.map(l=>`<div style="background:${l.indice==null?'#8A90A0':heatColor(l.indice)};color:#fff;border-radius:18px;padding:12px"><div class="small" style="opacity:.9">${esc(l.litoral)}</div><b style="font-size:26px">${l.indice==null?'–':l.indice}</b><div class="small" style="opacity:.9">${l.personas} personas · ${l.zonas} estado${l.zonas===1?'':'s'}</div></div>`).join('')+`</div>`;
 }
 function segurosStats(d){
-  const tot=d.personasVisibles||1;
-  const rows=SEGUROS.map(sg=>{ let i=0,c=0; for(const g of d.grupos){ const x=(g.seguros||[]).find(y=>y.id===sg.id); if(x){ i+=(x.interesPct||0)*g.personas; c+=(x.contratadoPct||0)*g.personas; } } return {sg,i:Math.round(i/tot),c:Math.round(c/tot)}; }).sort((a,b)=>b.i-a.i);
   return `<div class="card" style="margin-top:14px"><b>🛟 Interés en microseguros</b><div class="muted small" style="margin:2px 0 6px">% de las personas que marcó «me interesa» o que contrató (en modo de prueba).</div>`
-    +rows.map(r=>barRow(r.sg.icon+' '+r.sg.name+' · '+r.c+' % contratado',r.i,'#6A55D3')).join('')+`</div>`;
+    +segurosRows(d).map(r=>barRow(r.sg.icon+' '+r.sg.name+' · '+r.c+' % contratado',r.i,'#6A55D3')).join('')+`</div>`;
 }
 function topSeguro(g){
   const t=(g.seguros||[]).filter(x=>x.interesPct).sort((a,b)=>b.interesPct-a.interesPct)[0], sg=t&&SEGUROS.find(x=>x.id===t.id);
@@ -1329,17 +1352,18 @@ function gate(){
   else if(AUTH.cfgErr) form=`<div class="formcard"><div class="note bad">No se pudo conectar con el servidor.</div><button class="btn kb" onclick="AUTH.ready=false;AUTH.cfgErr=false;render();loadAuthCfg()">Reintentar</button></div>`;
   else form=authForm(true);
   return `<div class="gt">${hero}<div class="sec">
-    <h2>Que la próxima alerta sí se convierta en acción</h2>
-    <p class="lead">Súmate a Kairos: recibe alertas de tu zona, información útil y acceso a microseguros que cuestan menos cuando te preparas. <b>Inscribirte es gratis.</b></p>
+    <div class="hook">En el huracán Otis se desaprovecharon <b>9 horas</b> entre la primera alerta y el impacto. Kairos convierte la alerta en acción.</div>
+    <div class="ben"><div><i>🔔</i><b>Alertas</b><span>de tu zona</span></div><div><i>✅</i><b>Plan</b><span>qué hacer, cuándo y dónde</span></div><div><i>🛟</i><b>Microseguros</b><span>desde $29 al mes</span></div></div>
+    <div style="height:18px"></div>
     ${form}</div>
     <div class="otis"><h2>Huracán Otis</h2><div class="sub">De tormenta a huracán categoría 4 en pocas horas</div>
       <div class="tiles"><div><b>9 h</b><span>desaprovechadas</span></div><div><b>15 %</b><span>tenía un seguro</span></div><div><b>273,844</b><span>viviendas y locales afectados</span></div></div>
       <ul class="tl"><li>15:00 · EUA enciende alertas</li><li>20:25 · México alerta a la población</li><li class="hot">0:25 · Otis toca tierra</li></ul>
-      <div class="big">Una alerta no se traduce en acción. Kairos sí: te dice qué hacer, cuándo y dónde.</div></div>
+      <div class="big">Una alerta no se traduce en acción. Kairos sí.</div></div>
     <div class="sec"><h2>Nuestra solución</h2>
-      <div class="plan"><div class="n">Gratis</div><ul><li>Aplicación base con alertas e información valiosa de tu zona (a 20 km)</li><li>Noticias oficiales</li><li><b>Microseguros</b> con prima que baja según cómo previenes</li></ul></div>
-      <div class="plan pay"><div class="n">Paga</div><ul><li>Plan de acción personalizado, mapa y pronóstico</li><li>Información local, precisa y en tiempo real, sin límite de 20 km</li><li>Sin anuncios · $80 al mes</li></ul></div>
-      <button class="btn kb" style="width:100%;margin-top:14px;font-family:system-ui,sans-serif" onclick="scrollTo({top:0,behavior:'smooth'});setAuthMode('up')">Crear mi cuenta gratis</button></div>
+      <div class="plan"><div class="n">Gratis</div><ul><li class="star">🛟 <b>Microseguros</b> que bajan de precio si te preparas</li><li>Alertas e información de tu zona (a 20 km)</li></ul></div>
+      <div class="plan pay"><div class="n">Paga</div><ul><li>Plan de acción, mapa y pronóstico</li><li>Información local en tiempo real, sin límite de 20 km y sin anuncios · $80 al mes</li></ul></div>
+      <a class="minor" href="#" onclick="event.preventDefault();scrollTo({top:0,behavior:'smooth'});setAuthMode('up')">Crear mi cuenta gratis ↑</a></div>
     <div class="foot">Tu perfil solo lo ves tú. Las cifras para empresas son agregadas y anónimas, y solo si tú aceptas participar.</div></div>`;
 }
 
