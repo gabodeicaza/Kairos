@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F6F7FB">
+<meta name="theme-color" content="#0B3C91">
 <title>Kairos</title>
 <style>
 :root{
-  --accent:#FF5B1F; --brand:#FF5B1F; --bg:#F6F7FB; --surface:#fff; --text:#16181D; --muted:#8A90A0; --track:#ECEEF4;
-  --green:#22B07D; --blue:#3A94D0; --purple:#6A55D3;
+  --accent:#0B3C91; --brand:#0B3C91; --bg:#F3F7FD; --surface:#fff; --text:#12213F; --muted:#6B7A93; --track:#E3EBF7;
+  --green:#22B07D; --blue:#1E63D0; --purple:#0B3C91; --serif:'Playfair Display',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:#E6E9F1}
-body{margin:0;color:var(--text);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#E6E9F1}
+html{background:#E3EBF7}
+body{margin:0;color:var(--text);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#E3EBF7}
 #app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);padding:20px 20px 110px;overflow-x:hidden}
 h1{font-size:30px;margin:6px 0 16px;font-weight:700;letter-spacing:-.3px}
 .muted{color:var(--muted)}.small{font-size:12px}
@@ -31,7 +31,7 @@ label.opt{display:flex;justify-content:space-between;align-items:center;padding:
 .top .sel{position:relative;font-size:22px;color:#555C6B}
 .top select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-size:22px;color:#555C6B;padding:4px 22px 4px 0;max-width:260px;text-overflow:ellipsis}
 .top .sel:after{content:"";position:absolute;right:2px;top:50%;margin-top:-3px;border:6px solid transparent;border-top-color:#555C6B;border-bottom:0;pointer-events:none}
-.fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(255,91,31,.35)}
+.fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(11,60,145,.35)}
 
 /* Tarjeta calma (Smart Life) */
 .calm{border-radius:30px;padding:30px 28px;margin-bottom:16px;position:relative;overflow:hidden;background:linear-gradient(160deg,#DCEBFF 0%,#EEF5FF 55%,#fff 100%)}
@@ -203,9 +203,24 @@ details.zone summary{cursor:pointer;display:flex;gap:10px;align-items:center;lis
 details.zone summary::-webkit-details-marker{display:none}
 details.zone summary:after{content:"›";font-size:22px;color:var(--muted);transform:rotate(90deg);transition:transform .15s}
 details.zone[open] summary:after{transform:rotate(-90deg)}
+
+/* Estética Kairos en toda la app (la del acceso): azul marino, serifa en títulos, tarjetas blancas con sombra azul suave */
+h1,.newshead h2,.calm .big,.alertcard .head b{font-family:var(--serif);font-weight:400;letter-spacing:0}
+h1{font-size:32px;color:var(--accent)}
+.card,.dev,.news,.two .card{box-shadow:0 6px 22px rgba(11,60,145,.07)}
+.tabs button.on,.chips button.on{color:var(--accent)}
+.chips button.on{background:var(--accent);color:#fff}
+.btn.dark,.btn[style*="#0B3C91"]{background:var(--accent)}
+#brand{max-width:430px;margin:0 auto;background:var(--accent);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 20px;position:sticky;top:0;z-index:5}
+#brand svg{width:34px;height:34px;flex:none}
+#brand b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:1px}
+#brand span{margin-left:auto;font-size:12px;opacity:.85}
+#app{padding-top:16px}
+.calm{background:linear-gradient(160deg,#CFE3FA 0%,#E6F0FC 55%,#fff 100%)}
 </style>
 </head>
 <body>
+<div id="brand" style="display:none"></div>
 <div id="app"></div>
 <div id="adbox" style="display:none"></div>
 <nav><div id="nav"></div></nav>
@@ -639,7 +654,7 @@ function forecastSection(){
   h+=`<div class="card fc"><div class="row" style="justify-content:space-between;align-items:flex-start">
       <div><div class="muted small">${esc(d.place)} · ahora</div><div class="fcnow">${r0(cur.temp)}°<span>${ic}</span></div>
       <div class="muted small">${txt}${cur.feels!=null?' · sensación '+r0(cur.feels)+'°':''}</div></div>
-      ${pill('5 DÍAS','#FF5B1F')}</div>
+      ${pill('5 DÍAS','#1E63D0')}</div>
     <div class="fcdays">`+d.days.map((x,i)=>{
       const hl=heatLevel(x), rl=rainLevel(x), [dic]=wx(x.code);
       const bg=hl?(hl===2?'#FFE3E1':'#FFF0DD'):rl?'#E6F0FF':'#F3F4F8';
@@ -653,7 +668,7 @@ function forecastSection(){
 }
 
 /* ===== Noticias oficiales (/api/news, las agrega el servidor de Kairos) ===== */
-const KIND_COLOR={'proteccion-civil':'#E8261C',gobierno:'#1F8B5F',nasa:'#2F6BFF',noaa:'#6A55D3',gdacs:'#0E8F9E',usgs:'#B45F06'};
+const KIND_COLOR={'proteccion-civil':'#E8261C',gobierno:'#1F8B5F',nasa:'#2F6BFF',noaa:'#0B3C91',gdacs:'#0E8F9E',usgs:'#B45F06'};
 const KIND_LABEL={'proteccion-civil':'Protección Civil',gobierno:'Gobierno de México',nasa:'NASA',noaa:'NOAA',gdacs:'GDACS (ONU/UE)',usgs:'USGS · Sismo'};
 state.news={items:[],loading:true,error:null,filter:'all',all:false,scope:'zone'};
 async function refreshNews(){
@@ -770,7 +785,7 @@ function home(){
       <div class="big">Todo en calma</div>
       <div class="stats3"><div><b>0</b><span>Alertas activas</span></div><div><b>NASA</b><span>Fuente de datos</span></div>
       <div><b style="color:${state.loading?'#FF9D00':'#22B07D'}">${state.loading?'…':'OK'}</b><span>${state.loading?'Buscando':'Sin riesgo'}</span></div></div></div>
-      <div class="scenes">${scene('Simular alerta',"#6A55D3","go('settings')")}${scene('Actualizar',"#3A94D0",'refreshReal();refreshNews();refreshForecast()')}${scene('Mi hogar',"#22B07D","go('settings')")}</div>
+      <div class="scenes">${scene('Simular alerta',"#0B3C91","go('settings')")}${scene('Actualizar',"#3B8BE8",'refreshReal();refreshNews();refreshForecast()')}${scene('Mi hogar',"#22B07D","go('settings')")}</div>
       <div class="two"><div class="card"><div class="ttl">Prepárate</div><div class="val">72<small> h</small></div><div class="muted small mini">Kit de emergencia familiar para tres días.</div></div>
       <div class="card"><div class="ttl">Ruta segura</div><div class="val">1<small> plan</small></div><div class="muted small mini">Ubica tu refugio y tu ruta a zona alta.</div></div></div>`;
     h+=zoneCard();
@@ -797,7 +812,7 @@ function home(){
         <div><div class="lab"><span class="dot" style="background:#FFB400"></span>Ahora</div><div class="num">${udone}</div><div class="unit">/${unl.length} activos</div></div>
         <div><div class="lab"><span class="dot" style="background:#2F7BFF"></span>${tLabel}</div><div class="num">${tn}</div><div class="unit">${tu}</div></div>
       </div><div class="strip">${stripHtml}</div></div>
-    <div class="scenes">${scene('Siguiente acción',"#22B07D","go('plan',null,'first')")}${scene('Ver plan',"#3A94D0","go('plan',null,'first')")}${scene('Simular',"#6A55D3","go('settings')")}${scene('Alertas',"#FF5B1F","go('alerts')")}${scene('Noticias',"#E8261C","document.getElementById('news').scrollIntoView({behavior:'smooth'})")}</div>
+    <div class="scenes">${scene('Siguiente acción',"#22B07D","go('plan',null,'first')")}${scene('Ver plan',"#3B8BE8","go('plan',null,'first')")}${scene('Simular',"#6A55D3","go('settings')")}${scene('Alertas',"#1E63D0","go('alerts')")}${scene('Noticias',"#E8261C","document.getElementById('news').scrollIntoView({behavior:'smooth'})")}</div>
     <div class="card mods">`+Object.keys(CATS).map(c=>{
       const st=steps.filter(s=>s.cat===c), d=st.filter(s=>isDone(a.id,s.id)).length;
       return `<button onclick="go('plan','${c}')"><div class="ic" style="background:${CAT_COLOR[c]}22">${EMO[c]}<span class="badge" style="color:${CAT_COLOR[c]}">${d}/${st.length}</span></div>${CAT_SHORT[c]}</button>`;
@@ -855,6 +870,9 @@ function render(){
   const view=currentView(), gated=view==='gate'||view==='onboarding';
   document.getElementById('app').innerHTML={gate,onboarding,home,plan,alerts,map:mapView,profile,settings,stats:statsView,account:accountView}[view]();
   document.querySelector('nav').style.display=gated?'none':'';
+  const br=document.getElementById('brand'); br.style.display=gated?'none':'';
+  if(!gated&&!br.innerHTML) br.innerHTML=KLOGO.replace('class="logo"','').replace(/kg1/g,'kb1').replace(/kg2/g,'kb2')+'<b>KAIROS</b><span>'+({free:'Plan gratuito',premium:'Premium',socio:'Socio'}[planOf()]||'')+'</span>';
+  else if(!gated) br.querySelector('span').textContent=({free:'Plan gratuito',premium:'Premium',socio:'Socio'}[planOf()]||'');
   document.getElementById('nav').innerHTML=gated?'':(isSocio()?NAV_SOCIO:NAV).map(([k,l])=>`<button class="${state.tab===k?'on':''}" onclick="go('${k}')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${l}</button>`).join('');
   if(view==='gate') mountGoogleButton(); else{ updateAd(); if(view==='map') mountMap(); if(view==='stats'){ if(!state.stats.data&&!state.stats.loading&&!state.stats.error) loadStats(); else mountHeat(); } }
@@ -1036,7 +1054,7 @@ function mapPoints(){
 }
 function mapColor(p){
   if(p.kind==='usgs'){ const m=+((p.title.match(/^Sismo M([\d.]+)/)||[])[1])||0; return m>=6?'#D91E36':m>=5?'#FF7A00':'#E5A100'; }
-  return /^Inundaci/i.test(p.title)?'#2F6BFF':'#6A55D3';
+  return /^Inundaci/i.test(p.title)?'#2F6BFF':'#0B3C91';
 }
 function mapView(){
   const h=header()+`<h1 style="margin-top:0">Mapa</h1>`;
@@ -1045,7 +1063,7 @@ function mapView(){
   const r=radiusNow(), rtxt=state.loc?(r==='region'?'toda la región (~250 km)':'a '+r+' km'):'sin ubicación: se muestra la región elegida';
   return h+`<div class="muted small" style="margin:-8px 0 10px">📍 ${esc(placeName())} · ${rtxt}</div>
     ${MAP.err?`<div class="note bad">${esc(MAP.err)}</div>`:''}<div id="mapslot" class="mapslot"></div>
-    <div class="legend"><span><i style="background:#1F6BFF"></i>Tú</span><span><i style="background:#FF7A00"></i>Sismo</span><span><i style="background:#6A55D3"></i>Ciclón</span><span><i style="background:#2F6BFF;border:2px solid #fff;box-shadow:0 0 0 1px #2F6BFF"></i>Inundación</span></div>
+    <div class="legend"><span><i style="background:#1F6BFF"></i>Tú</span><span><i style="background:#FF7A00"></i>Sismo</span><span><i style="background:#0B3C91"></i>Ciclón</span><span><i style="background:#2F6BFF;border:2px solid #fff;box-shadow:0 0 0 1px #2F6BFF"></i>Inundación</span></div>
     <div class="muted small" style="margin:0 4px 14px">Toca un punto para ver el detalle. El círculo es tu radio de noticias. Datos: USGS, GDACS, NHC y NASA EONET.</div>`;
 }
 async function mountMap(){
@@ -1153,7 +1171,7 @@ function planCard(){
   if(p==='free'){
     h+=`<div class="muted small" style="margin:6px 0 12px">Gratis: microseguros, anuncios y avisos o noticias a 20 km. Premium desbloquea el plan de acción, el mapa y el pronóstico, y quita los anuncios.</div>`+upgradeButtons();
     if(AUTH.user&&AUTH.user.partnerOk) h+=`<div style="border-top:1px solid var(--track);margin-top:14px;padding-top:12px"><b>Plan Socio (empresas)</b><div class="muted small" style="margin:4px 0 8px">Tu empresa está autorizada. Accede a estadísticas agregadas y anónimas de lo que reporta la gente por zona.</div>
-      <button class="btn" style="background:#6A55D3" ${BILL.busy?'disabled':''} onclick="buy('socio_year')">Activar Socio · $200,000 al año</button></div>`;
+      <button class="btn" style="background:#0B3C91" ${BILL.busy?'disabled':''} onclick="buy('socio_year')">Activar Socio · $200,000 al año</button></div>`;
   }else h+=`<div class="muted small" style="margin:6px 0">${p==='socio'?'Plan Socio':'Premium'} vigente hasta ${untilTxt()}.</div>${m}<button class="btn ghost" style="padding-left:0" onclick="cancelPlan()">Cancelar plan</button>`;
   return h+`</div>`;
 }
@@ -1244,7 +1262,7 @@ function statsView(){
     ${litoralCards(d)}${segurosStats(d)}
     <div class="muted" style="margin:18px 4px 8px"><b>Detalle por zona</b> · de mayor a menor carencia (toca una para abrirla)</div>`;
   const b2=(label,pct,n,color)=>barRow(label,pct,color,pct!=null&&n<5?Math.round(pct*n/100)+' de '+n:null);   // en grupos de menos de 5 personas un porcentaje engaña: se muestra «k de n»
-  return h+[...d.grupos].sort((a,b)=>(b.indice??-1)-(a.indice??-1)).map((g,i)=>`<details class="zone" ${i===0?'open':''}><summary><b style="flex:1;font-size:17px">${esc(g.zona)}</b>${g.indice!=null?`<span class="pill" style="background:${heatColor(g.indice)};color:#fff">índice ${g.indice}</span>`:''}${pill(g.personas+' personas','#6A55D3')}</summary>
+  return h+[...d.grupos].sort((a,b)=>(b.indice??-1)-(a.indice??-1)).map((g,i)=>`<details class="zone" ${i===0?'open':''}><summary><b style="flex:1;font-size:17px">${esc(g.zona)}</b>${g.indice!=null?`<span class="pill" style="background:${heatColor(g.indice)};color:#fff">índice ${g.indice}</span>`:''}${pill(g.personas+' personas','#0B3C91')}</summary>
     <div class="muted small" style="margin:10px 0 2px">Hogares</div>${b2('Con niñas y niños',g.hogares.conNinos,g.personas)}${b2('Con personas mayores',g.hogares.conMayores,g.personas)}${b2('Con mascotas',g.hogares.conMascotas,g.personas)}${b2('Con movilidad reducida',g.hogares.movilidadReducida,g.personas)}${b2('En planta baja',g.hogares.plantaBaja,g.personas)}
     <div class="muted small" style="margin:12px 0 2px">Preparación</div>${barRow('Kit de emergencia completo (promedio)',g.botiquinKitPromedioPct,'#22B07D')}
     <div class="small muted">Pasos del plan completados por persona: <b>${g.pasosPromedioDelPlan}</b></div>
@@ -1300,7 +1318,7 @@ function litoralCards(d){
 }
 function segurosStats(d){
   return `<div class="card" style="margin-top:14px"><b>🛟 Interés en microseguros</b><div class="muted small" style="margin:2px 0 6px">% de las personas que marcó «me interesa» o que contrató (en modo de prueba).</div>`
-    +segurosRows(d).map(r=>barRow(r.sg.icon+' '+r.sg.name+' · '+r.c+' % contratado',r.i,'#6A55D3')).join('')+`</div>`;
+    +segurosRows(d).map(r=>barRow(r.sg.icon+' '+r.sg.name+' · '+r.c+' % contratado',r.i,'#0B3C91')).join('')+`</div>`;
 }
 function topSeguro(g){
   const t=(g.seguros||[]).filter(x=>x.interesPct).sort((a,b)=>b.interesPct-a.interesPct)[0], sg=t&&SEGUROS.find(x=>x.id===t.id);
@@ -1559,7 +1577,7 @@ function seguroButtons(sg,st){
   return pm+`<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
     ${own===2?`<span class="pill" style="background:#22B07D;color:#fff">✓ Contratado (prueba)</span>`:
       `<button class="btn ${own?'':'ghost'}" style="${own?'':'padding-left:0'}" onclick="setInterest('${sg.id}')">${own?'✓ Me interesa':'Me interesa'}</button>
-       ${test?`<button class="btn" style="background:#16181D" onclick="payWithGoogle('${sg.id}')">Pagar $${st.price} con Google Pay (prueba)</button>`:''}`}</div>`;
+       ${test?`<button class="btn" style="background:#0B3C91" onclick="payWithGoogle('${sg.id}')">Pagar $${st.price} con Google Pay (prueba)</button>`:''}`}</div>`;
 }
 function segurosSection(){
   const list=SEGUROS.map(sg=>({sg,st:seguroStatus(sg)})).sort((a,b)=>b.st.rec-a.st.rec);
