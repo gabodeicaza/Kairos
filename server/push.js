@@ -69,7 +69,6 @@ export async function pushSweep(getStore) {
     for (const sub of subs) {
       if (!planOf.has(sub.userId)) planOf.set(sub.userId, effectivePlan(await store.userById(sub.userId)));
       const plan = planOf.get(sub.userId);
-      if (plan === 'socio') continue;
       const maxKm = plan === 'free' ? FREE_RADIUS_KM : Infinity;
       for (const item of news.items) {
         if ((sub.sent || []).includes(item.id)) continue;
@@ -103,7 +102,6 @@ export async function handlePush(req, res, pathname, getStore) {
   try {
     const user = await currentUser(store, req);
     if (!user) { send(res, 401, {}); return true; }
-    if (user.plan === 'socio') { send(res, 403, { error: 'las cuentas de socio no reciben avisos' }); return true; }
     const body = await jsonBody(req, res, 4096);
     if (!body) return true;
     const sub = body.subscription;

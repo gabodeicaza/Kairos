@@ -73,7 +73,6 @@ http.createServer(async (req, res) => {
     if (pathname === '/api/news') {
       const who = await sessionInfo(getStore, req);
       if (req.method !== 'POST' && who.plan === 'free') return send(res, 403, JSON.stringify({ error: 'Con el plan gratuito pide las noticias de tu zona (a 20 km) desde la app.' }), { 'Content-Type': 'application/json; charset=utf-8' });
-      if (who.plan === 'socio') return send(res, 403, JSON.stringify({ error: 'las cuentas de socio no usan las noticias de zona' }), { 'Content-Type': 'application/json; charset=utf-8' });
       if (req.method === 'POST') {
         let body;
         try { body = JSON.parse(await readBody(req, 1024)); } catch { return send(res, 400, JSON.stringify({ error: 'cuerpo JSON inválido' }), { 'Content-Type': 'application/json; charset=utf-8' }); }
@@ -91,7 +90,7 @@ http.createServer(async (req, res) => {
     }
     if (pathname === '/api/forecast') {
       const json = { 'Content-Type': 'application/json; charset=utf-8' };
-      if ((await sessionInfo(getStore, req)).plan !== 'premium') return send(res, 402, JSON.stringify({ error: 'El pronóstico es parte del plan Premium.' }), json);
+      if (!['premium', 'socio'].includes((await sessionInfo(getStore, req)).plan)) return send(res, 402, JSON.stringify({ error: 'El pronóstico es parte del plan Premium.' }), json);
       let load;
       if (req.method === 'POST') {
         let body;

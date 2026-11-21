@@ -436,8 +436,8 @@ const ICONS={
   map:'<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
   profile:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9.5" r="3.2"/><path d="M6.2 18.4c.9-2.6 3.1-3.9 5.8-3.9s4.9 1.3 5.8 3.9"/>',
 };
-const NAV_SOCIO=[['stats','Estadísticas'],['account','Cuenta']];
-const NAV=[['home','Inicio'],['plan','Plan'],['alerts','Alertas'],['map','Mapa'],['profile','Perfil'],['settings','Ajustes']];
+const NAV_BASE=[['home','Inicio'],['plan','Plan'],['alerts','Alertas'],['map','Mapa'],['profile','Perfil'],['settings','Ajustes']], NAV=NAV_BASE;
+const NAV_SOCIO=[...NAV_BASE,['stats','Datos']];   // el socio ve todo lo de Premium y, además, las estadísticas
 let openKey=null;
 
 /* Arco de 270° con la abertura abajo, como el anillo de Huawei Health */
@@ -904,9 +904,10 @@ const AUTH={billing:'off',cfg:false,ready:false,cfgErr:false,google:null,ads:nul
 /* Sin sesión no se muestra nada de la app: solo la pantalla de entrada. (Si el servidor no tiene cuentas activadas, la app queda abierta como antes.) */
 /* Planes: free (anuncios, avisos a 20 km), premium ($80/mes) y socio (empresas, licencia de $200,000/año: estadísticas). El servidor también lo hace cumplir. */
 const planOf=()=>!AUTH.cfg?'premium':(AUTH.user&&AUTH.user.plan)||'free';   // sin cuentas en el servidor, todo abierto
-const isPremium=()=>planOf()==='premium', isFree=()=>planOf()==='free', isSocio=()=>planOf()==='socio';
+const isPremium=()=>planOf()==='premium'||planOf()==='socio',   // el plan Socio incluye todo lo de Premium
+   isFree=()=>planOf()==='free', isSocio=()=>planOf()==='socio';
 const FREE_KM=20;
-const needsOnboarding=()=>!!(AUTH.cfg&&AUTH.user&&!isSocio()&&!state.profile.onboarded);
+const needsOnboarding=()=>!!(AUTH.cfg&&AUTH.user&&!state.profile.onboarded);
 const gateActive=()=>!AUTH.ready||AUTH.cfgErr||(AUTH.cfg&&!AUTH.user);
 const signedIn=()=>!!(AUTH.cfg&&AUTH.user);
 async function api(method,path,body){
@@ -945,7 +946,7 @@ async function cloudPull(){
     if(!r.ok) throw 0;
     AUTH.user={email:r.j.email,plan:r.j.plan||'free',planUntil:r.j.planUntil||null,partnerOk:!!r.j.partnerEligible};
     AUTH.billing=r.j.billing||'off'; AUTH.maps=r.j.maps||AUTH.maps;   // la clave del mapa solo llega a Premium
-    if(planOf()!=='premium') AUTH.maps=null;
+    if(!isPremium()) AUTH.maps=null;
     if(r.j.data&&r.j.data.profile){ applyCloud(r.j.data); AUTH.syncState='ok'; } else await cloudPush();
   }catch(e){ AUTH.syncState='error'; }
 }
@@ -1337,8 +1338,7 @@ function exportStatsCsv(){
 function accountView(){ return `<h1>Cuenta</h1>${planCard()}${accountCard()}`; }
 function currentView(){
   if(gateActive()) return 'gate';
-  if(isSocio()){ if(state.tab!=='stats'&&state.tab!=='account') state.tab='stats'; return state.tab; }
-  if(state.tab==='stats'||state.tab==='account') state.tab='home';
+  if((state.tab==='stats'&&!isSocio())||state.tab==='account') state.tab='home';
   return needsOnboarding()?'onboarding':state.tab;
 }
 const KLOGO=`<svg class="logo" viewBox="0 0 120 120" aria-label="Kairos"><defs><linearGradient id="kg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B9BFF"/><stop offset="1" stop-color="#0A3D91"/></linearGradient><linearGradient id="kg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0A3D91"/><stop offset="1" stop-color="#2E8BFF"/></linearGradient></defs>
